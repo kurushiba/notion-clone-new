@@ -7,35 +7,46 @@ import {
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
 import Item from './Item';
+import { useAtom } from 'jotai';
+import { currentUserAtom } from '../../modules/auth/current-user.state';
 
 export default function UserItem() {
+  const [currentUser, setCurrentUser] = useAtom(currentUserAtom);
+
+  const signout = async () => {
+    setCurrentUser(undefined);
+    localStorage.removeItem('token');
+  };
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <div className='user-item-trigger' role='button'>
-          <div className='user-item-info'>
-            <span className='user-item-name'>ユーザー名 さんのノート</span>
+        <div className="user-item-trigger" role="button">
+          <div className="user-item-info">
+            <span className="user-item-name">
+              {currentUser!.name} さんのノート
+            </span>
           </div>
-          <FiChevronsLeft className='user-item-chevron' size={16} />
+          <FiChevronsLeft className="user-item-chevron" size={16} />
         </div>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        className='user-item-dropdown'
-        align='start'
+        className="user-item-dropdown"
+        align="start"
         alignOffset={11}
         forceMount
       >
-        <div className='user-item-dropdown-content'>
-          <p className='user-item-email'>メールアドレス</p>
-          <div className='user-item-info'>
+        <div className="user-item-dropdown-content">
+          <p className="user-item-email">{currentUser!.email}</p>
+          <div className="user-item-info">
             <div>
-              <p className='user-item-name-display'>ユーザー名</p>
+              <p className="user-item-name-display">{currentUser!.name}</p>
             </div>
           </div>
         </div>
         <DropdownMenuSeparator />
-        <DropdownMenuItem className='user-item-logout' asChild>
-          <Item label='ログアウト' icon={FiLogOut} onClick={() => {}} />
+        <DropdownMenuItem className="user-item-logout">
+          <Item label="ログアウト" icon={FiLogOut} onClick={signout} />
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
